@@ -4,10 +4,13 @@ namespace PierreMiniggio\TiktokToInstagramStories;
 
 use Exception;
 use PierreMiniggio\DatabaseFetcher\DatabaseFetcher;
+use PierreMiniggio\InstagramStoryPoster\Api\ApiStoryUploadException;
 use PierreMiniggio\InstagramStoryPoster\InstagramStoryPoster;
 use PierreMiniggio\MultiSourcesTiktokDownloader\MultiSourcesTiktokDownloader;
 use PierreMiniggio\MultiSourcesTiktokDownloader\Repository;
 use PierreMiniggio\TiktokToInstagramStories\Connection\DatabaseConnectionFactory;
+use PierreMiniggio\TiktokToInstagramStories\Instagram\ApiRequestFactory;
+use PierreMiniggio\TiktokToInstagramStories\Instagram\StoryPublisher;
 use PierreMiniggio\TiktokToInstagramStories\Repository\LinkedChannelRepository;
 use PierreMiniggio\TiktokToInstagramStories\Repository\NonUploadedVideoRepository;
 use PierreMiniggio\TiktokToInstagramStories\Repository\StoryToPostRepository;
@@ -52,7 +55,19 @@ class App
         $uploaderProjects = $config['uploaderProjects'];
         $uploaderProject = $uploaderProjects[array_rand($uploaderProjects)];
 
-        $storyUploader = new InstagramStoryPoster();
+        $log = static function (string $message): void {
+            echo PHP_EOL . $message;
+        };
+        $storyUploader = new InstagramStoryPoster(
+            onApiFailure: static function (ApiStoryUploadException $e) use ($log): void {
+                $log('Instagram API upload failed (' . $e->getMessage() . '), trying the GitHub Action way');
+            }
+        );
+        $storyPublisher = new StoryPublisher(
+            $storyUploader,
+            new ApiRequestFactory($config['instagram_api'] ?? []),
+            $log
+        );
         $runnerAndDownloader = $storyUploader->getRunnerAndDownloader();
         $runnerAndDownloader->sleepTimeBetweenRunCreationChecks = 30;
         $runnerAndDownloader->numberOfRunCreationChecksBeforeAssumingItsNotCreated = 20;
@@ -102,17 +117,11 @@ class App
                     $videoUrl = $cacheUrl . '/' . $fileName;
                 }
 
-                $storyIds = $storyUploader->upload(
-                    $uploaderProject['token'],
-                    $uploaderProject['account'],
-                    $uploaderProject['project'],
-                    30,
-                    0,
-                    [
-                        'account' => $linkedChannel['action_uploader_account_name'],
-                        'video_url' => $videoUrl,
-                        'proxy' => $config['proxy']
-                    ]
+                $storyIds = $storyPublisher->publish(
+                    $uploaderProject,
+                    $linkedChannel['action_uploader_account_name'],
+                    $videoUrl,
+                    $config['proxy']
                 );
 
                 foreach ($storyIds as $storyId) {

@@ -1,6 +1,39 @@
 # tiktok-to-instagram-stories
 
-Migration :
+## Posting ways
+
+For each linked Instagram channel, the next TikTok video is posted as a story. The `action_uploader_account_name` of the
+channel (table `instagram_stories_channel`) decides how:
+
+- **Listed in the `instagram_api` section of `config.php`**: the story is posted through the Instagram Graph API. If that
+  fails, the GitHub Action way (`uploaderProjects`) takes over. The failure is printed, so an expired token does not go
+  unnoticed. The fallback is skipped when the story may already be live (the publication call itself was lost on the
+  network): the error is thrown and stops the run, like any other upload error.
+- **Not listed**: only the GitHub Action way, as before.
+
+```php
+'instagram_api' => [
+    'my_instagram_account' => [ // the action_uploader_account_name of the channel
+        'user_id' => '17841000000000000',
+        'token' => 'EAAB-dummy-access-token',
+    ],
+],
+```
+
+Getting the user ID and the token of an account: `vendor/pierreminiggio/instagram-story-poster/docs/instagram-api-setup.md`.
+The video must be reachable over https (`cache_url`, or the spinner API URL): Instagram downloads it itself. The story IDs
+returned by the Graph API are plain numbers, the GitHub Action ones look like `2629555640187552951_48999204161`; the
+`instagram_story.instagram_id` column holds both.
+
+## Tests
+
+```
+composer test
+```
+
+## Database
+
+Migration (no change for the API way):
 
 ```sql
 -- phpMyAdmin SQL Dump

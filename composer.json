@@ -11,6 +11,11 @@
             "PierreMiniggio\\TiktokToInstagramStories\\": "src/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "PierreMiniggio\\TiktokToInstagramStoriesTest\\": "tests/"
+        }
+    },
     "config": {
         "sort-packages": true
     },
@@ -20,5 +25,14 @@
         "pierreminiggio/instagram-story-poster": "^5.0",
         "pierreminiggio/multi-sources-tiktok-downloader": "^3.0",
         "pierreminiggio/video-render-for-tiktok-video-checker": "^2.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.5"
+    },
+    "scripts": {
+        "test": "bash vendor/bin/phpunit tests/"
+    },
+    "scripts-descriptions": {
+        "test": "Run all tests!"
     }
 }
