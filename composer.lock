@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b3fde5a596767a5114be23d718515d0d",
+    "content-hash": "06a62e74ab751f61cc4270bde66d305a",
     "packages": [
         {
             "name": "neutronstars/database-sql",
@@ -543,19 +543,20 @@
         },
         {
             "name": "pierreminiggio/instagram-story-poster",
-            "version": "4.0.0",
+            "version": "5.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/pierreminiggio/php-instagram-story-poster.git",
-                "reference": "6d43b27ee4bb9f6d32f984bd8e6e32ab492017b8"
+                "reference": "f97b7a0e8bbf471913e68bda8bc0d79397553d5e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pierreminiggio/php-instagram-story-poster/zipball/6d43b27ee4bb9f6d32f984bd8e6e32ab492017b8",
-                "reference": "6d43b27ee4bb9f6d32f984bd8e6e32ab492017b8",
+                "url": "https://api.github.com/repos/pierreminiggio/php-instagram-story-poster/zipball/f97b7a0e8bbf471913e68bda8bc0d79397553d5e",
+                "reference": "f97b7a0e8bbf471913e68bda8bc0d79397553d5e",
                 "shasum": ""
             },
             "require": {
+                "ext-curl": "*",
                 "php": ">=8.0.0",
                 "pierreminiggio/github-action-run-starter-and-artifact-downloader": "^4.0"
             },
@@ -578,22 +579,22 @@
             ],
             "support": {
                 "issues": "https://github.com/pierreminiggio/php-instagram-story-poster/issues",
-                "source": "https://github.com/pierreminiggio/php-instagram-story-poster/tree/4.0.0"
+                "source": "https://github.com/pierreminiggio/php-instagram-story-poster/tree/5.0.0"
             },
-            "time": "2026-08-06T17:34:48+00:00"
+            "time": "2026-12-08T11:20:12+00:00"
         },
         {
             "name": "pierreminiggio/multi-sources-tiktok-downloader",
-            "version": "2.0.0",
+            "version": "3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/pierreminiggio/multi-sources-tiktok-downloader.git",
-                "reference": "38c76d3d3e724b7e8d8645802487dceeafbf2312"
+                "reference": "e1a40095c88335a78289edca845059e9c5da2f25"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pierreminiggio/multi-sources-tiktok-downloader/zipball/38c76d3d3e724b7e8d8645802487dceeafbf2312",
-                "reference": "38c76d3d3e724b7e8d8645802487dceeafbf2312",
+                "url": "https://api.github.com/repos/pierreminiggio/multi-sources-tiktok-downloader/zipball/e1a40095c88335a78289edca845059e9c5da2f25",
+                "reference": "e1a40095c88335a78289edca845059e9c5da2f25",
                 "shasum": ""
             },
             "require": {
@@ -601,7 +602,10 @@
                 "php": "^8.0",
                 "pierreminiggio/are-files-the-same": "^1.0",
                 "pierreminiggio/github-action-run-starter-and-artifact-downloader": "^4.0",
-                "pierreminiggio/tiktok-downloader": "^1.0"
+                "pierreminiggio/tiktok-downloader": "^2.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^9.6"
             },
             "type": "library",
             "autoload": {
@@ -619,58 +623,28 @@
             "description": "TikTok Downloader",
             "support": {
                 "issues": "https://github.com/pierreminiggio/multi-sources-tiktok-downloader/issues",
-                "source": "https://github.com/pierreminiggio/multi-sources-tiktok-downloader/tree/2.0.0"
+                "source": "https://github.com/pierreminiggio/multi-sources-tiktok-downloader/tree/3.0.0"
             },
-            "time": "2026-08-06T17:38:48+00:00"
-        },
-        {
-            "name": "pierreminiggio/shell-tiktok-downloader",
-            "version": "2.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/pierreminiggio/tiktok-download.git",
-                "reference": "bc269e66526558d23d3e6450a294e71183af7f5d"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/pierreminiggio/tiktok-download/zipball/bc269e66526558d23d3e6450a294e71183af7f5d",
-                "reference": "bc269e66526558d23d3e6450a294e71183af7f5d",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^7.2 || ^8.0"
-            },
-            "type": "library",
-            "notification-url": "https://packagist.org/downloads/",
-            "authors": [
-                {
-                    "name": "Pierre MINIGGIO",
-                    "email": "pierre@miniggiodev.fr"
-                }
-            ],
-            "description": "Tiktok Downloader",
-            "support": {
-                "source": "https://github.com/pierreminiggio/tiktok-download/tree/2.0.0"
-            },
-            "time": "2021-02-23T21:54:13+00:00"
+            "time": "2026-11-29T00:57:32+00:00"
         },
         {
             "name": "pierreminiggio/tiktok-downloader",
-            "version": "1.0.2",
+            "version": "2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/pierreminiggio/php-tiktok-downloader.git",
-                "reference": "d927e42153df82b494abbb48592bfef0e02c3aa8"
+                "reference": "b496f2740af4deb2a6d99fda80dab4c4e5de1de1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pierreminiggio/php-tiktok-downloader/zipball/d927e42153df82b494abbb48592bfef0e02c3aa8",
-                "reference": "d927e42153df82b494abbb48592bfef0e02c3aa8",
+                "url": "https://api.github.com/repos/pierreminiggio/php-tiktok-downloader/zipball/b496f2740af4deb2a6d99fda80dab4c4e5de1de1",
+                "reference": "b496f2740af4deb2a6d99fda80dab4c4e5de1de1",
                 "shasum": ""
             },
             "require": {
-                "php": "^7.2 || ^8.0",
-                "pierreminiggio/shell-tiktok-downloader": "^2.0"
+                "ext-curl": "*",
+                "ext-json": "*",
+                "php": "^7.2 || ^8.0"
             },
             "require-dev": {
                 "phpunit/phpunit": "^9.5"
@@ -691,9 +665,9 @@
             "description": "TikTok Downloader",
             "support": {
                 "issues": "https://github.com/pierreminiggio/php-tiktok-downloader/issues",
-                "source": "https://github.com/pierreminiggio/php-tiktok-downloader/tree/1.0.2"
+                "source": "https://github.com/pierreminiggio/php-tiktok-downloader/tree/2.0.0"
             },
-            "time": "2021-05-02T15:05:09+00:00"
+            "time": "2026-11-29T00:47:34+00:00"
         },
         {
             "name": "pierreminiggio/video-render-for-tiktok-video-checker",
