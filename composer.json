@@ -21,12 +21,11 @@
     },
     "require": {
         "ext-curl": "*",
-        "pierreminiggio/database-fetcher": "^1.0",
         "pierreminiggio/instagram-story-poster": "^5.0",
-        "pierreminiggio/multi-sources-tiktok-downloader": "^3.0",
-        "pierreminiggio/video-render-for-tiktok-video-checker": "^2.0"
+        "pierreminiggio/tiktok-reposter": "^1.0"
     },
     "require-dev": {
+        "ext-pdo_sqlite": "*",
         "phpunit/phpunit": "^9.5"
     },
     "scripts": {

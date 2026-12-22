@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3d1f630dcc5dcf572bc025a058386044",
+    "content-hash": "595767ee26cbe47fa6a494660352e461",
     "packages": [
         {
             "name": "neutronstars/database-sql",
@@ -386,17 +386,59 @@
             "time": "2022-05-29T20:11:30+00:00"
         },
         {
-            "name": "pierreminiggio/github-action-run-starter-and-artifact-downloader",
-            "version": "4.0.0",
+            "name": "pierreminiggio/github-action-run-starter",
+            "version": "1.0.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/pierreminiggio/php-github-action-run-starter-and-artifact-downloader.git",
-                "reference": "bcd0857a61aa79d7c8c2670c38759c22c2fd8b01"
+                "url": "https://github.com/pierreminiggio/php-github-action-run-starter.git",
+                "reference": "3e3d5f295f6e71ffa7015dc40ba6e67958a16e8e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pierreminiggio/php-github-action-run-starter-and-artifact-downloader/zipball/bcd0857a61aa79d7c8c2670c38759c22c2fd8b01",
-                "reference": "bcd0857a61aa79d7c8c2670c38759c22c2fd8b01",
+                "url": "https://api.github.com/repos/pierreminiggio/php-github-action-run-starter/zipball/3e3d5f295f6e71ffa7015dc40ba6e67958a16e8e",
+                "reference": "3e3d5f295f6e71ffa7015dc40ba6e67958a16e8e",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.0",
+                "pierreminiggio/github-action-run": "^2.0",
+                "pierreminiggio/github-action-run-creator": "^2.0",
+                "pierreminiggio/github-action-run-detailer": "^2.0",
+                "pierreminiggio/github-action-runs-lister": "^4.0",
+                "pierreminiggio/github-statuses-enum": "^2.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^9.6"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "PierreMiniggio\\GithubActionRunStarter\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "proprietary"
+            ],
+            "description": "Starts a Github Action (workflow_dispatch) run, locates it, waits for completion and retries on failure",
+            "support": {
+                "issues": "https://github.com/pierreminiggio/php-github-action-run-starter/issues",
+                "source": "https://github.com/pierreminiggio/php-github-action-run-starter/tree/1.0.0"
+            },
+            "time": "2026-12-22T00:45:24+00:00"
+        },
+        {
+            "name": "pierreminiggio/github-action-run-starter-and-artifact-downloader",
+            "version": "4.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/pierreminiggio/php-github-action-run-starter-and-artifact-downloader.git",
+                "reference": "8f8f5f809ba8d164a4b6cb16560246509c5cc4d7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/pierreminiggio/php-github-action-run-starter-and-artifact-downloader/zipball/8f8f5f809ba8d164a4b6cb16560246509c5cc4d7",
+                "reference": "8f8f5f809ba8d164a4b6cb16560246509c5cc4d7",
                 "shasum": ""
             },
             "require": {
@@ -406,6 +448,7 @@
                 "pierreminiggio/github-action-run-creator": "^2.0",
                 "pierreminiggio/github-action-run-deleter": "^1.0",
                 "pierreminiggio/github-action-run-detailer": "^2.0",
+                "pierreminiggio/github-action-run-starter": "^1.0",
                 "pierreminiggio/github-action-runs-lister": "^4.0"
             },
             "require-dev": {
@@ -427,9 +470,9 @@
             ],
             "support": {
                 "issues": "https://github.com/pierreminiggio/php-github-action-run-starter-and-artifact-downloader/issues",
-                "source": "https://github.com/pierreminiggio/php-github-action-run-starter-and-artifact-downloader/tree/4.0.0"
+                "source": "https://github.com/pierreminiggio/php-github-action-run-starter-and-artifact-downloader/tree/4.1.0"
             },
-            "time": "2026-08-02T14:07:40+00:00"
+            "time": "2026-12-22T01:01:24+00:00"
         },
         {
             "name": "pierreminiggio/github-action-runs-lister",
@@ -668,6 +711,51 @@
                 "source": "https://github.com/pierreminiggio/php-tiktok-downloader/tree/2.0.0"
             },
             "time": "2026-11-29T00:47:34+00:00"
+        },
+        {
+            "name": "pierreminiggio/tiktok-reposter",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/pierreminiggio/php-tiktok-reposter.git",
+                "reference": "31a52c977e684b395f4e81a2869d05d1adc38a43"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/pierreminiggio/php-tiktok-reposter/zipball/31a52c977e684b395f4e81a2869d05d1adc38a43",
+                "reference": "31a52c977e684b395f4e81a2869d05d1adc38a43",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.0.0",
+                "pierreminiggio/database-connection": "^1.2",
+                "pierreminiggio/database-fetcher": "^1.0",
+                "pierreminiggio/multi-sources-tiktok-downloader": "^3.0",
+                "pierreminiggio/video-render-for-tiktok-video-checker": "^2.0"
+            },
+            "require-dev": {
+                "ext-pdo_sqlite": "*",
+                "phpunit/phpunit": "^9.5"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "PierreMiniggio\\TiktokReposter\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "authors": [
+                {
+                    "name": "Pierre MINIGGIO",
+                    "email": "pierre@miniggiodev.fr"
+                }
+            ],
+            "description": "What the projects that repost TikTok videos elsewhere share: linked channels, next video to post, public video URL, bookkeeping",
+            "support": {
+                "issues": "https://github.com/pierreminiggio/php-tiktok-reposter/issues",
+                "source": "https://github.com/pierreminiggio/php-tiktok-reposter/tree/1.0.0"
+            },
+            "time": "2026-12-22T13:35:56+00:00"
         },
         {
             "name": "pierreminiggio/video-render-for-tiktok-video-checker",
@@ -2497,6 +2585,8 @@
     "platform": {
         "ext-curl": "*"
     },
-    "platform-dev": [],
+    "platform-dev": {
+        "ext-pdo_sqlite": "*"
+    },
     "plugin-api-version": "2.0.0"
 }
