@@ -22,7 +22,7 @@
     "require": {
         "ext-curl": "*",
         "pierreminiggio/instagram-story-poster": "^5.0",
-        "pierreminiggio/tiktok-reposter": "^1.0"
+        "pierreminiggio/tiktok-reposter": "^1.1"
     },
     "require-dev": {
         "ext-pdo_sqlite": "*",

@@ -18,7 +18,8 @@ class Schema
             postTable: 'instagram_story',
             postExternalIdColumn: 'instagram_id',
             pivotTable: 'instagram_story_tiktok_video',
-            pivotPostColumn: 'instagram_id'
+            pivotPostColumn: 'instagram_id',
+            unpostableTable: 'tiktok_video_unpostable_on_instagram_stories'
         );
     }
 }

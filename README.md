@@ -25,6 +25,15 @@ The video must be reachable over https (`cache_url`, or the spinner API URL): In
 returned by the Graph API are plain numbers, the GitHub Action ones look like `2629555640187552951_48999204161`; the
 `instagram_story.instagram_id` column holds both.
 
+## Unpostable videos
+
+A video listed in `tiktok_video_unpostable_on_instagram_stories` is never posted as a story, on any channel. `tiktok_id` is
+the `id` of its `tiktok_video` row (not the number of the TikTok URL):
+
+```sql
+INSERT INTO `tiktok_video_unpostable_on_instagram_stories` (`tiktok_id`) VALUES (123);
+```
+
 ## Tests
 
 ```
@@ -33,7 +42,17 @@ composer test
 
 ## Database
 
-Migration (no change for the API way):
+Migration for the unpostable videos:
+
+```sql
+CREATE TABLE `tiktok_video_unpostable_on_instagram_stories` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `tiktok_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=MyISAM DEFAULT CHARSET=latin1;
+```
+
+Base schema (before that migration):
 
 ```sql
 -- phpMyAdmin SQL Dump

@@ -28,7 +28,9 @@ Working rules and accumulated knowledge for **tiktok-to-instagram-stories** (`pi
 
 `App::run()` only wires things up: the loop, the repositories, the video URL (spinner API, else download into `cache/`) live in the package `pierreminiggio/tiktok-reposter`, shared with tiktok-to-threads-videos (see that package's `AGENTS.md`; a behaviour change there affects both projects). This project keeps the posting (`src/Instagram/`) and its table names (`src/Schema.php`). One random entry of `uploaderProjects` is picked per run; each linked channel posts one new video per run and every returned story ID is recorded.
 
-The database is MySQL (MyISAM tables, **no transactions**) accessed through `pierreminiggio/database-fetcher` (by the shared package); the schema is in `README.md`. `composer.json` requires `pierreminiggio/instagram-story-poster` `^5.0` and `pierreminiggio/tiktok-reposter` `^1.0`.
+Videos listed in `tiktok_video_unpostable_on_instagram_stories` (column `tiktok_id` = `tiktok_video.id`) are never picked, on any channel. The project only reads this table: the owner fills it by hand, as in youtube-to-instagram-stories.
+
+The database is MySQL (MyISAM tables, **no transactions**) accessed through `pierreminiggio/database-fetcher` (by the shared package); the schema is in `README.md`. `composer.json` requires `pierreminiggio/instagram-story-poster` `^5.0` and `pierreminiggio/tiktok-reposter` `^1.1`.
 
 ## Pits (things the code does that are easy to forget)
 

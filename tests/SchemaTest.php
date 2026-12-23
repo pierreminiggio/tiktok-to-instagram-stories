@@ -21,10 +21,12 @@ class SchemaTest extends TestCase
             'CREATE TABLE instagram_stories_channel_tiktok_account (id INTEGER PRIMARY KEY, instagram_id INT, tiktok_id INT)',
             'CREATE TABLE instagram_story (id INTEGER PRIMARY KEY, channel_id INT, instagram_id TEXT)',
             'CREATE TABLE instagram_story_tiktok_video (id INTEGER PRIMARY KEY, instagram_id INT, tiktok_id INT)',
+            'CREATE TABLE tiktok_video_unpostable_on_instagram_stories (id INTEGER PRIMARY KEY, tiktok_id INT)',
             'CREATE TABLE tiktok_video (id INTEGER PRIMARY KEY, account_id INT, legend TEXT, tiktok_url TEXT)',
             "INSERT INTO instagram_stories_channel VALUES (1, 'my_account')",
             'INSERT INTO instagram_stories_channel_tiktok_account VALUES (1, 1, 10)',
-            "INSERT INTO tiktok_video VALUES (100, 10, 'A', 'a'), (101, 10, 'B', 'b')",
+            "INSERT INTO tiktok_video VALUES (100, 10, 'A', 'a'), (101, 10, 'B', 'b'), (102, 10, 'C', 'c')",
+            'INSERT INTO tiktok_video_unpostable_on_instagram_stories VALUES (1, 101)',
         ] as $sql) {
             $db->rawExec($sql);
         }
@@ -36,6 +38,7 @@ class SchemaTest extends TestCase
         (new PostedVideoRepository($db, $schema))->insertIfNeeded('story-1', $channel->id, 100);
         [$next] = (new NonPostedVideoRepository($db, $schema))->findNext($channel);
 
-        self::assertSame(101, $next->id);
+        // 101 is listed as unpostable.
+        self::assertSame(102, $next->id);
     }
 }

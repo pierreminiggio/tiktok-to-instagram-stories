@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "595767ee26cbe47fa6a494660352e461",
+    "content-hash": "6b112c3636071c1a574bb8fb4e24e318",
     "packages": [
         {
             "name": "neutronstars/database-sql",
@@ -714,16 +714,16 @@
         },
         {
             "name": "pierreminiggio/tiktok-reposter",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/pierreminiggio/php-tiktok-reposter.git",
-                "reference": "31a52c977e684b395f4e81a2869d05d1adc38a43"
+                "reference": "b2c9faef18b1f48b8e9576b93bf09c4c441ccd3c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pierreminiggio/php-tiktok-reposter/zipball/31a52c977e684b395f4e81a2869d05d1adc38a43",
-                "reference": "31a52c977e684b395f4e81a2869d05d1adc38a43",
+                "url": "https://api.github.com/repos/pierreminiggio/php-tiktok-reposter/zipball/b2c9faef18b1f48b8e9576b93bf09c4c441ccd3c",
+                "reference": "b2c9faef18b1f48b8e9576b93bf09c4c441ccd3c",
                 "shasum": ""
             },
             "require": {
@@ -753,9 +753,9 @@
             "description": "What the projects that repost TikTok videos elsewhere share: linked channels, next video to post, public video URL, bookkeeping",
             "support": {
                 "issues": "https://github.com/pierreminiggio/php-tiktok-reposter/issues",
-                "source": "https://github.com/pierreminiggio/php-tiktok-reposter/tree/1.0.0"
+                "source": "https://github.com/pierreminiggio/php-tiktok-reposter/tree/1.1.0"
             },
-            "time": "2026-12-22T13:35:56+00:00"
+            "time": "2026-12-22T23:58:04+00:00"
         },
         {
             "name": "pierreminiggio/video-render-for-tiktok-video-checker",
